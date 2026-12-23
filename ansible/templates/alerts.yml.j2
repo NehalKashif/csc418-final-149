@@ -1,0 +1,19 @@
+groups:
+  - name: shopcalc
+    rules:
+      - alert: AppDown
+        expr: up{job="shopcalc"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc is down"
+          description: "Prometheus has been unable to scrape ShopCalc for 1 minute."
+      - alert: HighCPU
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > {{ high_cpu_threshold_percent }}
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host CPU usage is high"
+          description: "Host CPU usage has exceeded {{ high_cpu_threshold_percent }}% for 1 minute."
